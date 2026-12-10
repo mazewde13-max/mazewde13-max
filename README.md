@@ -70,28 +70,29 @@ Designed and implemented CI/CD infrastructure from scratch using GitHub Actions,
 
 ```mermaid
 flowchart LR
-    subgraph Deploy["Application deployment workflows"]
-        A[Lab main push] --> B[Checks]
-        A --> C[Build and publish image]
-        B --> D[Dev deployment and regression]
-        C --> D
-        D --> E[Staging deployment and regression]
-        E --> F[Manual Prod approval]
-        F --> G[Production deployment]
-        H[Demo app push] --> I[Lint, unit and integration checks]
-        I --> J[Build and publish image]
-        J --> K[Staging deployment and Playwright]
-        K --> L[Manual Prod approval]
-        L --> M[Production deployment]
+    subgraph Deployment["Deployment CI/CD"]
+        lab_push["Lab main push"] --> lab_checks["Checks"]
+        lab_push --> lab_build["Build and publish image"]
+        lab_checks --> lab_dev["Dev deployment and regression"]
+        lab_build --> lab_dev
+        lab_dev --> lab_staging["Staging deployment and regression"]
+        lab_staging --> lab_approval["Manual Prod approval"]
+        lab_approval --> lab_prod["Production deployment"]
+        demo_push["Demo app push"] --> demo_checks["Lint, unit and integration checks"]
+        demo_checks --> demo_build["Build and publish image"]
+        demo_build --> demo_staging["Staging deployment and Playwright"]
+        demo_staging --> demo_approval["Manual Prod approval"]
+        demo_approval --> demo_prod["Production deployment"]
     end
-    subgraph QA["Independent Playwright QA workflow"]
-        N[PR check or QA-branch push] --> O[Chromium check or advanced matrix]
-        O --> P[Consolidated QA evidence]
-        P --> Q{QA result}
-        Q -->|Pass| R[QA gate passes]
-        Q -->|Eligible failed QA push with opt-in| S[AI failure triage]
-        S --> T[Advisory report for human review]
-        S --> U[Original QA result remains failed]
+    subgraph Quality["Independent QA and AI triage"]
+        qa_trigger["PR check or QA-branch push"] --> qa_run["Chromium check or advanced matrix"]
+        qa_run --> qa_evidence["Consolidated QA evidence"]
+        qa_evidence --> qa_result{"QA result"}
+        qa_result --> qa_pass["QA gate passes"]
+        qa_result --> qa_eligible["Eligible failed QA push with opt-in"]
+        qa_eligible --> ai_triage["AI failure triage"]
+        ai_triage --> advisory["Advisory report for human review"]
+        ai_triage --> qa_failed["Original QA result remains failed"]
     end
 ```
 
