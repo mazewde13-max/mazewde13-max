@@ -21,7 +21,9 @@ Designed and implemented an advanced quality engineering ecosystem combining ins
 - Functional, regression, negative and boundary testing
 - Cross-browser testing with Chromium, Firefox and WebKit
 - Parallel execution using matrix jobs, sharding and workers
-- Validated baseline of 440 test executions
+- Validated baseline of 440 test executions across 37 unique automated case IDs; four inventory cases are not automated
+- The 440 figure counts executions, not unique test cases
+- The advanced cross-browser workflow is on `qa/advanced-playwright`; the current `main` schedule runs Chromium only
 - Requirements and test case traceability
 - Consolidated test reporting and diagnostic artifacts
 - Automated quality gates
@@ -30,7 +32,8 @@ Designed and implemented an advanced quality engineering ecosystem combining ins
 
 - Automated failure-triggered AI orchestration
 - Collection of test reports and diagnostic evidence
-- Sensitive data sanitization and redaction
+- Best-effort redaction of recognized credentials, email addresses, SSN-shaped strings and phone numbers; names, addresses and dates of birth are not comprehensively detected
+- The Copilot CLI has a read tool; prompt instructions ask it to use only supplied evidence, but file reads are not technically disabled
 - Structured prompt construction
 - Live GitHub Copilot CLI integration
 - JSON schema response validation
@@ -60,28 +63,36 @@ Designed and implemented CI/CD infrastructure from scratch using GitHub Actions,
 - Dependency caching and artifact management
 - Conditional workflow execution
 - Automated quality gates
-- Production deployment approval controls
+- Manual production environment approval; self-review is permitted, so this is not independent approval
 - Commit-level deployment traceability
 
 ## Quality Engineering Architecture
 
 ```mermaid
-flowchart TD
-    A[Code Commit and Push] --> B[CI/CD Pipeline]
-    B --> C[Lint, Unit and Integration Tests]
-    C --> D[Docker Build and Publish]
-    D --> E[Environment Deployment]
-    E --> F[Playwright Automation]
-    F --> G[Parallel Jobs, Shards and Workers]
-    G --> H[Consolidated QA Evidence]
-    H --> I{Quality Gate}
-    I -->|Pass| J[Deployment Approval]
-    I -->|Fail| K[AI Failure Triage]
-    K --> L[Evidence Sanitization]
-    L --> M[AI Analysis]
-    M --> N[Response Validation]
-    N --> O[Classification and Recommendations]
-    O --> P[Human Review]
+flowchart LR
+    subgraph Deploy["Application deployment workflows"]
+        A[Lab main push] --> B[Checks]
+        A --> C[Build and publish image]
+        B --> D[Dev deployment and regression]
+        C --> D
+        D --> E[Staging deployment and regression]
+        E --> F[Manual Prod approval]
+        F --> G[Production deployment]
+        H[Demo app push] --> I[Lint, unit and integration checks]
+        I --> J[Build and publish image]
+        J --> K[Staging deployment and Playwright]
+        K --> L[Manual Prod approval]
+        L --> M[Production deployment]
+    end
+    subgraph QA["Independent Playwright QA workflow"]
+        N[PR check or QA-branch push] --> O[Chromium check or advanced matrix]
+        O --> P[Consolidated QA evidence]
+        P --> Q{QA result}
+        Q -->|Pass| R[QA gate passes]
+        Q -->|Eligible failed QA push with opt-in| S[AI failure triage]
+        S --> T[Advisory report for human review]
+        S --> U[Original QA result remains failed]
+    end
 ```
 
 ## Professional Achievements
@@ -98,7 +109,7 @@ flowchart TD
 
 | Area | Technologies and Capabilities |
 |---|---|
-| Test Automation | Playwright, TypeScript, Cypress, BDD/Gherkin |
+| Test Automation | Playwright, TypeScript, BDD/Gherkin |
 | CI/CD | GitHub Actions, Azure DevOps, YAML |
 | Infrastructure | Docker, Linux, Cloud Servers, SSH |
 | AI Orchestration | AI Agents, GitHub Copilot CLI, Prompt Engineering, Response Validation |
