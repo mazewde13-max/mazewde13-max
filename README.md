@@ -40,6 +40,26 @@ flowchart LR
     gate -->|Fail| unchanged["Failure remains visible"]
 ```
 
+## Portfolio Demonstrations
+
+### 1. Multi-Environment CI/CD Pipeline
+
+![Multi-environment CI/CD pipeline demonstrating lint, test, build, deployment, and approval stages](screenshots/insurance-cicd-pipeline.png)
+
+This demonstration shows a successful multi-environment delivery workflow, from build through development and staging validation to a human-approved production deployment. Automated quality gates confirm that only verified changes advance through the pipeline.
+
+### 2. AI Failure Triage — Controlled Test Failure
+
+![Controlled test failure and AI-assisted failure triage workflow](screenshots/insurance-ai-failure-triage-01-pipeline.png)
+
+This controlled test failure demonstrates the end-to-end triage workflow: QA evidence is consolidated, AI-assisted analysis is invoked, and the resulting assessment remains visible to reviewers. The workflow preserves the original failed quality gate.
+
+### 3. AI Failure Triage — Assessment and Human Review
+
+![AI failure triage assessment requiring human review](screenshots/insurance-ai-failure-triage-02-assessment.png)
+
+The AI assessment identifies a likely mismatch and provides evidence-based recommendations while clearly stating that human review is required. Successful AI analysis does not override the failed test or quality gate; the failure remains authoritative until independently resolved.
+
 ## Professional Experience and Achievements
 
 - Identified critical business requirement gaps and integration defects, influencing project reassessments and release decisions.
