@@ -1,6 +1,11 @@
 # Mikias Zewde
 ### Senior Quality Engineer | Test Automation | CI/CD | AI-Assisted Quality Engineering
 
+> [!NOTE]
+> **Live Portfolio Demonstrations Available Upon Request**
+>
+> Source repositories and implementation details are intentionally kept private.
+
 Quality Engineering professional with 14+ years of experience in enterprise software testing, QA leadership, business risk mitigation, test automation and technical innovation.
 
 My work spans hands-on quality engineering projects and professional initiatives that improve coverage, delivery confidence and risk visibility.
